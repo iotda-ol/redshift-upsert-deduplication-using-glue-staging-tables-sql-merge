@@ -6,7 +6,7 @@ This job reads data from S3, deduplicates it, and performs an upsert into Redshi
 import sys
 from awsglue.transforms import *
 from awsglue.utils import getResolvedOptions
-from pysglue.context import GlueContext
+from awsglue.context import GlueContext
 from awsglue.job import Job
 from pyspark.context import SparkContext
 from pyspark.sql import Window
