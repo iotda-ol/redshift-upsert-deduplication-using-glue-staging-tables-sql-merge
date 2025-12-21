@@ -6,10 +6,16 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Run Tests
     runs-on: ubuntu-latest
+    
+    permissions:
+      contents: read
     
     steps:
     - uses: actions/checkout@v3
@@ -53,6 +59,9 @@ jobs:
     name: Validate Terraform
     runs-on: ubuntu-latest
     
+    permissions:
+      contents: read
+    
     steps:
     - uses: actions/checkout@v3
     
@@ -80,6 +89,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/develop'
     
+    permissions:
+      contents: read
+      id-token: write
+    
     steps:
     - uses: actions/checkout@v3
     
@@ -105,6 +118,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     environment: production
+    
+    permissions:
+      contents: read
+      id-token: write
     
     steps:
     - uses: actions/checkout@v3
