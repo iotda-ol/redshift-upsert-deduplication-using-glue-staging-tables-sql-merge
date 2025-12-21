@@ -1,0 +1,51 @@
+{
+  "environment": "dev",
+  "aws": {
+    "region": "us-east-1",
+    "s3": {
+      "bucket_name": "redshift-dedup-dev-data",
+      "staging_bucket": "redshift-dedup-dev-staging"
+    },
+    "redshift": {
+      "host": "localhost",
+      "port": 5439,
+      "database": "devdb",
+      "user": "admin",
+      "cluster_identifier": "redshift-dedup-dev"
+    },
+    "glue": {
+      "database_name": "dev_catalog",
+      "job_name": "redshift-upsert-job"
+    }
+  },
+  "gcp": {
+    "project_id": "your-project-id",
+    "region": "us-central1",
+    "storage": {
+      "bucket_name": "redshift-dedup-dev-gcs"
+    },
+    "bigquery": {
+      "dataset_id": "dev_dataset"
+    }
+  },
+  "azure": {
+    "subscription_id": "your-subscription-id",
+    "resource_group": "redshift-dedup-dev-rg",
+    "location": "eastus",
+    "storage": {
+      "account_name": "redshiftdedupdev"
+    },
+    "synapse": {
+      "workspace_name": "redshift-dedup-dev-ws"
+    }
+  },
+  "processing": {
+    "batch_size": 1000,
+    "max_retries": 3,
+    "retry_delay": 5
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  }
+}
